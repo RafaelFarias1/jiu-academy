@@ -1,6 +1,6 @@
 # Jiu-Jitsu Academy
 
-[Abrir o protótipo na Vercel](https://jiu-academy-prototipo.vercel.app)
+[Abrir o protótipo na Vercel](https://jiu-academy-prototipo.vercel.app) · [Roadmap](ROADMAP.md)
 
 Aplicativo web responsivo para uma academia. Requer Node.js 24 ou mais recente. Execute `npm ci` e `npm start`. Abra http://127.0.0.1:4173 no mesmo computador.
 
