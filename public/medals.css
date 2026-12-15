@@ -1,0 +1,440 @@
+.medal-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.award-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 4px 0 16px;
+}
+.award-shelf button {
+  flex-direction: column;
+  padding: 8px 0;
+  gap: 3px;
+  min-width: 0;
+}
+.award-shelf b {
+  font: 700 18px Barlow;
+}
+.award-shelf .locked .medal-art {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.award-shelf .earned small {
+  color: var(--ev-accent);
+}
+.ev .award-shelf small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+.ev .award-next {
+  margin-bottom: 8px;
+}
+.ev-admin .ev-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ev-preview {
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.award-rays,
+.award-glint,
+.award-shine {
+  opacity: 0;
+}
+dialog.show-award,
+html[data-theme="dark"] dialog.show-award {
+  background:
+    radial-gradient(ellipse 72% 46% at 50% 32%, #4a3920 0%, transparent 96%),
+    #131411;
+  color: white;
+  text-align: center;
+  width: min(422px, 94vw);
+  padding: 17px 22px 24px;
+  border: 1px solid #ffffff24;
+  box-shadow: 0 20px 100px #0006;
+}
+.show-award .award-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #f7d286;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+}
+.show-award button {
+  color: white;
+}
+.show-award button:hover {
+  background: #ffffff19;
+}
+.award-head button {
+  padding: 10px;
+}
+.award-stage {
+  width: min(79%, 38dvh);
+  margin: 0 auto 10px;
+}
+.show-award h2 {
+  font-size: 37px;
+}
+.show-award p,
+html[data-theme="dark"] .show-award p {
+  margin: 5px 0;
+  color: #ffd77f;
+  font-weight: 600;
+}
+.show-award small {
+  display: block;
+  color: #cbc9c3;
+}
+.award-choices {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin: 22px 0 14px;
+}
+.award-choices button {
+  flex: 1;
+  padding: 10px 3px;
+  border: 1px solid #ffffff30;
+  font: 700 19px Barlow;
+}
+.award-choices button[aria-pressed="true"],
+html[data-theme="dark"] .award-choices button[aria-pressed="true"]:hover {
+  background: var(--gold);
+  color: #181710;
+}
+.award-replay {
+  font-size: 13px;
+}
+@media (max-width: 430px) {
+  .ev .award-shelf small {
+    font-size: 10px;
+    gap: 1px;
+  }
+  .award-shelf b {
+    font-size: 16px;
+  }
+  .award-shelf button {
+    gap: 5px;
+  }
+}
+@media (max-width: 375px) {
+  .award-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .award-shelf svg.medal-art {
+    max-width: 110px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .award-stage .award-body,
+  .award-stage .award-ring,
+  .award-stage .award-ribbon,
+  .award-stage .award-rays,
+  .award-stage .award-glint {
+    transform-box: view-box;
+    transform-origin: 120px 149px;
+  }
+  .award-stage .award-body {
+    animation: coin-in 0.86s cubic-bezier(0.18, 0.74, 0.24, 1) both;
+  }
+  .award-stage .award-ring {
+    animation: coin-turn 1.3s cubic-bezier(0.16, 0.8, 0.26, 1) both;
+  }
+  .award-stage .award-ribbon {
+    transform-origin: 120px 77px;
+    animation: unfold 0.56s 0.16s both;
+  }
+  .award-stage .award-rays {
+    animation: radiate 0.8s 0.43s both;
+  }
+  .award-stage .award-glint {
+    animation: glint 0.8s 1.07s both;
+  }
+  .award-stage .award-shine {
+    animation: gloss 1s 0.6s both;
+  }
+  .show-award h2,
+  .show-award p,
+  .show-award small {
+    animation: enter-up 0.3s 0.37s both;
+  }
+  @keyframes coin-in {
+    0% {
+      opacity: 0;
+      transform: translateY(-29px) rotate(-14deg) scale(0.2);
+    }
+    45% {
+      opacity: 1;
+      transform: translateY(4px) rotate(4deg) scale(1.075);
+    }
+    70% {
+      transform: translateY(-2px) rotate(-2deg) scale(0.976);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes coin-turn {
+    from {
+      transform: rotate(-110deg);
+    }
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: scaleY(0.03);
+    }
+    70% {
+      opacity: 1;
+      transform: scaleY(1.06);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes radiate {
+    0% {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    36% {
+      opacity: 0.96;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.18);
+    }
+  }
+  @keyframes glint {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    from {
+      transform: rotate(-6deg);
+    }
+    to {
+      transform: rotate(5deg);
+    }
+  }
+  @keyframes gloss {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+    25%,
+    70% {
+      opacity: 0.88;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(392px);
+    }
+  }
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(7px) scale(0.98);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes grow-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes mark-point {
+    0% {
+      scale: 0.5;
+      opacity: 0;
+    }
+    65% {
+      scale: 1.12;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+  .workspace main > .heading,
+  .entry .credential,
+  .entry h1 {
+    animation: enter-up 0.22s ease-out;
+  }
+  .workspace main > .heading + *,
+  .entry .gold,
+  .demos {
+    animation: enter-up 0.27s 0.04s backwards;
+  }
+  .workspace main > .quick,
+  .workspace main > .grid {
+    animation: enter-up 0.28s 0.09s backwards;
+  }
+  dialog[open] {
+    animation: pop-in 0.2s cubic-bezier(0.16, 0.8, 0.35, 1);
+  }
+  dialog[open]::backdrop {
+    animation: fade-in 0.2s ease-out;
+  }
+  .progress > div,
+  .ev progress {
+    transform-origin: left;
+    animation: grow-x 0.55s 0.11s cubic-bezier(0.18, 0.7, 0.28, 1) backwards;
+  }
+  .bars em {
+    transform-origin: bottom;
+    animation: grow-y 0.42s 0.12s cubic-bezier(0.15, 0.8, 0.28, 1) backwards;
+  }
+  .bars div:nth-child(2) em {
+    animation-delay: 0.15s;
+  }
+  .bars div:nth-child(3) em {
+    animation-delay: 0.18s;
+  }
+  .bars div:nth-child(4) em {
+    animation-delay: 0.21s;
+  }
+  .bars div:nth-child(5) em {
+    animation-delay: 0.24s;
+  }
+  .bars div:nth-child(6) em {
+    animation-delay: 0.27s;
+  }
+  .bars div:nth-child(7) em {
+    animation-delay: 0.3s;
+  }
+  .award-shelf button {
+    animation: enter-up 0.24s 0.07s backwards;
+  }
+  .award-shelf button:nth-child(2) {
+    animation-delay: 0.13s;
+  }
+  .award-shelf button:nth-child(3) {
+    animation-delay: 0.19s;
+  }
+  .award-shelf button:nth-child(4) {
+    animation-delay: 0.25s;
+  }
+  .ev-details[open] .ev-personal,
+  .ev-readout,
+  .day[aria-pressed="true"],
+  .lesson .info > div + div {
+    animation: fade-in 0.24s;
+  }
+  .rail nav .active svg,
+  .bookmark[aria-pressed="true"] svg,
+  .switchmode svg,
+  #markers .chosen {
+    animation: mark-point 0.26s ease-out;
+  }
+  #toast:not(:empty) {
+    animation: toast-in 0.26s ease-out;
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+  .saved-check path {
+    stroke-dasharray: 1;
+    animation: trace 0.3s 0.1s ease-out backwards;
+  }
+  button:not(.spot),
+  .tech,
+  .award-shelf svg,
+  .quick .metric-icon,
+  .rail nav button svg,
+  .award-shelf .medal-art {
+    transition:
+      scale 0.17s ease,
+      translate 0.21s ease,
+      opacity 0.2s ease,
+      filter 0.22s ease,
+      background-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  button:not(.spot):active {
+    scale: 0.975;
+  }
+  @media (hover: hover) {
+    .tech:hover {
+      translate: 0 -3px;
+      box-shadow: 0 7px 20px #1111;
+    }
+    .award-shelf button:hover .medal-art,
+    .award-shelf button:focus-visible .medal-art {
+      translate: 0 -3px;
+      scale: 1.06;
+      filter: none;
+      opacity: 1;
+    }
+    .award-shelf button:hover .award-shine {
+      animation: gloss 0.87s both;
+    }
+    .quick button:hover .metric-icon,
+    .rail nav button:hover svg {
+      scale: 1.09;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  button:active {
+    transform: none;
+  }
+  .award-replay {
+    display: none;
+  }
+}
+#toast:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}

@@ -1,0 +1,233 @@
+dialog:has(#call) {
+  width: min(1080px, 96vw);
+  max-height: 96dvh;
+}
+dialog:has(#call) .row {
+  margin-bottom: 5px;
+}
+dialog #call {
+  grid-template-columns: minmax(0, 1.7fr) minmax(295px, 1fr);
+  gap: 16px 25px;
+}
+.classline,
+.callfoot,
+#call .error {
+  grid-column: 1/-1;
+}
+.classline {
+  font-size: 13px;
+  color: #635f58;
+}
+.scene,
+.chooser {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 10px;
+  height: min(56dvh, 500px);
+}
+#photoButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  background: #faf8f1;
+  border: 1px dashed #c6b689;
+  border-radius: 12px;
+  flex: 1;
+}
+#photoButton label,
+#photoButton button,
+.picker button {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  padding: 10px 12px;
+  background: var(--gold);
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 13px;
+}
+#photoButton input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+#photoButton label:focus-within {
+  outline: 2px solid black;
+}
+#photoButton #example,
+.picker button {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#photoButton.compact,
+.picker,
+.callfoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  background: white;
+  border: 0;
+  flex: none;
+}
+#photoButton.compact label,
+#photoButton.compact button {
+  background: #f4f3ef;
+  padding: 8px 12px;
+}
+.viewport {
+  display: flex;
+  overflow: auto;
+  border-radius: 12px;
+  background: #222;
+  flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.frame {
+  position: relative;
+  flex: none;
+  margin: auto;
+}
+#preview {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  user-select: none;
+}
+#markers .spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  background: var(--gold);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 6px #0009;
+  font-size: 13px;
+  font-weight: 700;
+}
+#markers .spot.chosen {
+  background: #181818;
+  color: white;
+  opacity: 1;
+  outline: 3px solid var(--gold);
+}
+#markers .spot:hover {
+  z-index: 1;
+  background: black;
+  color: white;
+}
+.picker b {
+  font: 700 23px Barlow;
+  overflow-wrap: anywhere;
+}
+.picker button {
+  white-space: nowrap;
+}
+#call .searchbox {
+  flex: none;
+}
+.roll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+.studentpick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: start;
+  cursor: pointer;
+  text-align: left;
+  overflow-wrap: anywhere;
+  width: 100%;
+  border-radius: 0;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+  font: 500 13px Inter;
+  padding: 6px 8px;
+}
+.studentpick:hover,
+.studentpick:has(:checked) {
+  background: #fff7df;
+}
+.studentpick input {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  accent-color: #171717;
+}
+.studentpick small {
+  margin-left: auto;
+}
+.ref {
+  color: #865400;
+}
+.remove {
+  color: #a31d1d;
+  font-size: 13px;
+}
+.callfoot {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-weight: 600;
+  gap: 6px;
+}
+@media (max-width: 800px) {
+  dialog[open]:has(#call) {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  dialog #call {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(165px, 39dvh) minmax(175px, 1fr) auto;
+    gap: 8px;
+    flex: 1;
+  }
+  .scene,
+  .chooser {
+    height: auto;
+    gap: 6px;
+    min-height: 0;
+  }
+  #call:has(.error:not(:empty)) {
+    grid-template-rows: auto minmax(165px, 35dvh) minmax(175px, 1fr) auto auto;
+  }
+  .callfoot {
+    padding: 10px 0 env(safe-area-inset-bottom);
+    font-size: 12px;
+  }
+  #call .gold {
+    font-size: 12px;
+  }
+  #hint {
+    font-size: 12px;
+  }
+  #lookup {
+    font-size: 16px;
+  }
+  #markers .spot {
+    width: 25px;
+    height: 25px;
+    font-size: 12px;
+  }
+  .studentpick {
+    min-height: 44px;
+  }
+}

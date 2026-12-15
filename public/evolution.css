@@ -1,0 +1,324 @@
+.ev {
+  --ev-tint: color-mix(in srgb, var(--gold) 12%, var(--paper, white));
+  --ev-accent: #895700;
+  color: var(--ink);
+  min-width: 0;
+}
+html[data-theme="dark"] .ev {
+  --ev-accent: var(--gold);
+}
+.ev section {
+  margin: 0;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 25px);
+  background: var(--paper, white);
+}
+.ev-student,
+.ev-monthly {
+  display: grid;
+  align-items: start;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+}
+.ev-student .ev-monthly {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ev-monthly {
+  min-width: 0;
+}
+.ev-month {
+  grid-column: 1/-1;
+}
+.ev-month label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ev-month select {
+  width: auto;
+  text-transform: capitalize;
+  font-weight: 600;
+}
+.ev .ev-action {
+  font-size: 13px;
+  padding: 10px;
+  min-height: 40px;
+}
+.ev .ev-icon {
+  color: inherit;
+  background: transparent;
+}
+.ev .ev-icon:hover {
+  background: var(--ev-tint);
+}
+.ev-row,
+.ev-target,
+.ev-switch,
+.ev-key,
+.ev-stats,
+.ev-stats div,
+.ev-place {
+  display: flex;
+  align-items: center;
+}
+.ev-row {
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+  min-height: 40px;
+}
+.ev-row h3 {
+  flex: 1;
+}
+.ev small,
+.ev p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--gray);
+  display: block;
+}
+.ev p {
+  margin-bottom: 0;
+}
+.ev h2,
+.ev h3,
+.ev span,
+.ev li,
+.ev-readout {
+  overflow-wrap: anywhere;
+}
+.ev .ev-ranking {
+  overflow-y: auto;
+  max-height: 58dvh;
+  margin: 14px 0;
+}
+.ev-place {
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  text-align: left;
+  padding: 12px 6px;
+  border-radius: 0;
+  justify-content: flex-start;
+  font-size: 14px;
+}
+.ev-place > b:first-child {
+  min-width: 24px;
+  font: 700 19px Barlow;
+  color: var(--ev-accent);
+}
+.ev-place strong {
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ev-place .avatar {
+  height: 32px;
+  width: 32px;
+  font-size: 12px;
+  flex: none;
+}
+.ev-mine,
+.ev button.ev-place:hover {
+  background: var(--ev-tint);
+}
+.ev-mine span {
+  font-weight: 700;
+}
+.ev-challenge {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 10px;
+}
+.ev-target {
+  gap: 7px;
+  margin: 7px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ev-accent);
+}
+.ev progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  border: 0;
+  background: var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 0 11px;
+}
+.ev progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.ev progress::-webkit-progress-value {
+  background: var(--gold);
+}
+.ev progress::-moz-progress-bar {
+  background: var(--gold);
+}
+.ev-details {
+  border-block: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+.ev-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 15px 0;
+}
+.ev-details[open] summary {
+  padding-bottom: 0;
+}
+.ev-stats {
+  background: #1c1c1a;
+  color: #f7f6f2;
+  border-radius: 12px;
+  padding: 18px 0;
+  margin: 17px 0 8px;
+}
+.ev-stats div {
+  flex-direction: column;
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  padding: 0 3px;
+  align-self: stretch;
+}
+.ev-stats div + div {
+  border-left: 1px solid #ffffff2a;
+}
+.ev-stats svg {
+  color: var(--gold);
+}
+.ev-stats strong {
+  font: 700 clamp(22px, 2.5vw, 32px) Barlow;
+  margin: 5px 0 3px;
+}
+.ev .ev-note {
+  font-size: 12px;
+}
+.ev-calendar {
+  margin-top: 20px;
+}
+.ev-block {
+  margin-top: 21px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.ev-switch,
+.ev-key,
+.ev-readout {
+  font-size: 12px;
+  color: var(--gray);
+}
+.ev-switch span {
+  white-space: nowrap;
+}
+.ev-heat {
+  display: grid;
+  grid-template: repeat(7, 1fr) / 28px repeat(13, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 4px;
+  margin-top: 10px;
+}
+.ev-heat span {
+  font-size: 11px;
+  color: var(--gray);
+  align-self: center;
+}
+.ev-heat button,
+.ev-key i {
+  border-radius: 4px;
+  padding: 0;
+  border: 0;
+}
+.ev-heat button {
+  height: clamp(18px, 2vw, 24px);
+  min-width: 0;
+}
+.ev [data-level="0"] {
+  background: var(--line);
+}
+.ev [data-level="1"] {
+  background: #f7ce67;
+}
+.ev [data-level="2"] {
+  background: #db8d15;
+}
+.ev [data-level="3"] {
+  background: #95510a;
+}
+.ev .ev-picked,
+.ev-heat button:hover {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.ev-key {
+  margin: 12px 0;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 11px;
+}
+.ev-key i {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+.ev-readout {
+  line-height: 1.5;
+}
+.ev-path {
+  margin: 16px 0 0 5px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.ev-path li {
+  position: relative;
+  border-left: 1px solid var(--line);
+  padding: 0 0 18px 16px;
+}
+.ev-path li:last-child {
+  border-color: transparent;
+}
+.ev-path li:before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.ev-path time {
+  display: block;
+  color: var(--gray);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+@media (max-width: 800px) {
+  .ev-student,
+  .ev-monthly {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .ev-stats div {
+    font-size: 11px;
+  }
+  .ev .ev-action {
+    font-size: 12px;
+  }
+  .ev .ev-icon {
+    padding: 7px;
+  }
+  .ev .ev-ranking {
+    max-height: 50dvh;
+  }
+  .ev-heat {
+    gap: 3px;
+  }
+  .ev-place {
+    gap: 8px;
+  }
+}
